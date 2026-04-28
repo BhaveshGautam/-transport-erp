@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
+ <html lang="en">
+ <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Register - Transport ERP</title>
+  <title>Register-Transport ERP</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     body { font-family: 'Inter', sans-serif; }
@@ -83,11 +83,11 @@
       <!-- Divider -->
       <div style="border-top:1px solid #1e293b;margin-top:20px;padding-top:16px;display:flex;align-items:center;gap:10px;">
         <div style="width:8px;height:8px;background:#22c55e;border-radius:50%;box-shadow:0 0 8px #22c55e;"></div>
-        <span style="color:#475569;font-size:12px;">System online — localhost:5000</span>
+        <span style="color:#475569;font-size:12px;"></span>
       </div>
     </div>
 
-    <p style="text-align:center;color:#1e293b;font-size:12px;margin-top:20px;">Transport ERP v1.0 • Fleet Management System</p>
+    <p style="text-align:center;color:#1e293b;font-size:12px;margin-top:20px;">Transport Fleet Management System</p>
   </div>
 
   <script>
@@ -111,13 +111,13 @@
 
       // Validation
       if (!name || !email || !password) {
-        errorEl.textContent = '⚠ Sab fields required hain';
+        errorEl.textContent = 'all fields are required';
         errorEl.style.display = 'block';
         return;
       }
 
       if (password.length < 6) {
-        errorEl.textContent = '⚠ Password kam se kam 6 characters ka hona chahiye';
+        errorEl.textContent = 'Password 6 characters';
         errorEl.style.display = 'block';
         return;
       }
@@ -129,7 +129,7 @@
         const res = await fetch(`${API_URL}/auth/register`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ name, email, password })
+          body: JSON.stringify({ username, email, password })
         });
 
         const data = await res.json();
@@ -151,7 +151,7 @@
           btn.disabled = false;
         }
       } catch (err) {
-        errorEl.textContent = '✕ Server se connect nahi ho pa raha';
+        errorEl.textContent = '✕ Server connection failed';
         errorEl.style.display = 'block';
         btn.textContent = 'Create Account →';
         btn.disabled = false;

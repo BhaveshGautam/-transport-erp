@@ -30,7 +30,7 @@ const login = async (req, res, next) => {
   try {
     const { email, password } = req.body;
     if (!email || !password) {
-      return res.status(400).json({ success: false, message: 'Email aur password required hai' });
+      return res.status(400).json({ success: false, message: 'Email aur password required' });
     }
 
     const user = await User.findOne({ email });

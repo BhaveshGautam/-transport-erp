@@ -1,4 +1,4 @@
-const API_URL = "http://localhost:5000/api";
+const API_URL = 'http://127.0.0'; 
 
 // Token management
 function getToken() {
@@ -24,6 +24,8 @@ function checkAuth() {
   }
 }
 checkAuth();
+
+
 // 1. Dashboard Stats Load Karna
 async function loadDashboardStats() {
     try {
@@ -103,17 +105,17 @@ document.getElementById('truck-form').addEventListener('submit', async (e) => {
         });
 
         if (response.ok) {
-            alert("✅ Truck Registered Successfully!");
+            alert(" Truck Registered Successfully!");
             closeModal('truck-modal');
             document.getElementById('truck-form').reset();
-            loadTrucks(); // List refresh karo
+            loadTrucks();
         }
     } catch (err) {
         alert("Error adding truck");
     }
 });
 
-// 4. Truck Delete Karna
+// 4. Truck Delete 
 async function deleteTruck(id) {
     if (confirm("Are you sure you want to delete this truck?")) {
         await fetch(`${API_URL}/trucks/${id}`, { method: 'DELETE' });
@@ -121,7 +123,7 @@ async function deleteTruck(id) {
     }
 }
 
-// Page load par dashboard dikhao
+// on Page load show dashboard
 window.onload = () => {
     showPage('dashboard');
     loadTrucks();
