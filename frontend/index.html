@@ -1,192 +1,451 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Transport ERP | Fleet Manager</title>
-    <!-- Sahi Tailwind CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- FontAwesome for Professional Icons -->
-    <link rel="stylesheet" href="https://cloudflare.com">
-    <style>
-        @import url('https://googleapis.com');
-        body { font-family: 'Inter', sans-serif; }
-        .nav-item { @apply flex items-center px-4 py-3 rounded-lg text-slate-400 hover:bg-slate-800 hover:text-blue-400 transition-all cursor-pointer; }
-        .nav-item.active { @apply bg-blue-600 text-white hover:bg-blue-600 hover:text-white; }
-        .stat-card { @apply bg-white p-6 rounded-xl border border-slate-200 shadow-sm; }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Transport ERP | Fleet Manager</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    .nav-item { display:flex; align-items:center; padding:10px 16px; border-radius:8px; color:#94a3b8; cursor:pointer; transition:all 0.2s; gap:10px; }
+    .nav-item:hover { background:#1e293b; color:#60a5fa; }
+    .nav-item.active { background:#1d4ed8; color:white; }
+    .stat-card { background:white; padding:24px; border-radius:12px; border:1px solid #e2e8f0; box-shadow:0 1px 3px rgba(0,0,0,0.05); }
+    .page-content { display:none; }
+    .page-content.active { display:block; }
+  </style>
 </head>
 <body class="bg-slate-50 text-slate-800">
-    <div class="flex h-screen overflow-hidden">
-        <!-- Sidebar -->
-        <aside class="w-64 bg-slate-900 text-white flex flex-col shadow-xl">
-            <div class="p-6 text-center border-b border-slate-700">
-                <h1 class="text-2xl font-bold tracking-tight text-blue-400">
-                    <i class="fas fa-truck-moving mr-2"></i>TRUCK-ERP
-                </h1>
-            </div>
-            <nav class="flex-1 px-4 py-6 space-y-2">
-                <div onclick="showPage('dashboard')" id="nav-dashboard" class="nav-item active"><i class="fas fa-chart-line mr-3"></i>Dashboard</div>
-                <div onclick="showPage('trucks')" id="nav-trucks" class="nav-item"><i class="fas fa-truck mr-3"></i>Trucks</div>
-                <div onclick="showPage('drivers')" id="nav-drivers" class="nav-item"><i class="fas fa-users mr-3"></i>Drivers</div>
-                <div onclick="showPage('trips')" id="nav-trips" class="nav-item"><i class="fas fa-route mr-3"></i>Trips</div>
-                <div onclick="showPage('reports')" id="nav-reports" class="nav-item"><i class="fas fa-file-invoice-dollar mr-3"></i>Reports</div>
-            </nav>
-            <div class="p-4 border-t border-slate-700">
-                <button onclick="logout()" class="w-full bg-red-500/10 text-red-400 hover:bg-red-500 hover:text-white py-2 rounded-lg transition-all">
-                    <i class="fas fa-sign-out-alt mr-2"></i>Logout
-                </button>
-            </div>
-        </aside>
+<div class="flex h-screen overflow-hidden">
 
-        <!-- Main Content -->
-        <main class="flex-1 overflow-y-auto p-8">
-            <!-- Header -->
-            <header class="flex justify-between items-center mb-8">
-                <h2 id="page-title" class="text-3xl font-extrabold text-slate-900">Dashboard Overview</h2>
-                <div class="flex items-center space-x-4">
-                    <span class="text-sm font-medium text-slate-500 font-bold text-blue-600">Admin Live</span>
-                    <img src="https://ui-avatars.com" class="w-10 h-10 rounded-full border-2 border-white shadow-sm">
-                </div>
-            </header>
-
-            <!-- Dashboard Page -->
-            <div id="dashboard-page" class="page-content space-y-6">
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                    <div class="stat-card">
-                        <p class="text-slate-500 text-sm font-semibold uppercase">Total Trucks</p>
-                        <h3 id="truck-count" class="text-3xl font-bold mt-1 text-slate-900">0</h3>
-                    </div>
-                    <div class="stat-card">
-                        <p class="text-slate-500 text-sm font-semibold uppercase">Active Trips</p>
-                        <h3 class="text-3xl font-bold mt-1 text-emerald-600">0</h3>
-                    </div>
-                    <div class="stat-card">
-                        <p class="text-slate-500 text-sm font-semibold uppercase">Monthly Profit</p>
-                        <h3 class="text-3xl font-bold mt-1 text-blue-600">₹0</h3>
-                    </div>
-                </div>
-                <!-- Recent Trips Table -->
-                <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
-                    <div class="p-5 border-b border-slate-100 flex justify-between items-center">
-                        <h4 class="font-bold text-lg">Recent Shipments</h4>
-                    </div>
-                    <table class="w-full text-left">
-                        <thead class="bg-slate-50 text-slate-500 text-xs uppercase font-bold">
-                            <tr>
-                                <th class="px-6 py-4 text-blue-600">Trip ID</th>
-                                <th class="px-6 py-4">Source</th>
-                                <th class="px-6 py-4">Destination</th>
-                                <th class="px-6 py-4">Status</th>
-                                <th class="px-6 py-4 text-right">Profit</th>
-                            </tr>
-                        </thead>
-                        <tbody class="divide-y divide-slate-100" id="recent-trips-list">
-                            <!-- Data injected via JS -->
-                        </tbody>
-                    </table>
-                </div>
-            </div>
-
-            <!-- Page: Truck Management -->
-            <div id="trucks-page" class="page-content hidden space-y-6">
-                <div class="flex justify-between items-center">
-                    <h3 class="text-xl font-bold">Active Fleet</h3>
-                    <button onclick="openModal('truck-modal')" class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded-lg font-semibold shadow-lg shadow-blue-200 transition-all">
-                        + Register Truck
-                    </button>
-                </div>
-                <div id="truck-list-container" class="bg-white rounded-xl border border-slate-200 p-4">
-                    <!-- Truck list will appear here -->
-                    <p class="text-slate-400 text-center py-10">No trucks found. Add one to get started.</p>
-                </div>
-            </div>
-
-            <!-- Page: Driver Management -->
-            <div id="drivers-page" class="page-content hidden space-y-6">
-                <h3 class="text-xl font-bold">Driver Records</h3>
-                <!-- Add Driver Logic here -->
-            </div>
-        </main>
-    </div>
-
-    <!-- Modal for Adding Truck -->
-    <div id="truck-modal" class="hidden fixed inset-0 bg-black/50 flex items-center justify-center z-50">
-        <div class="bg-white p-8 rounded-xl w-[500px] shadow-2xl">
-            <h2 class="text-xl font-bold mb-4">Add New Truck</h2>
-            <form id="truck-form" class="space-y-4">
-                <input type="text" id="truckNo" placeholder="Truck Number (e.g. HR-55-1234)" class="w-full p-2 border rounded-lg outline-none focus:border-blue-500">
-                <input type="text" id="truckModel" placeholder="Model" class="w-full p-2 border rounded-lg outline-none focus:border-blue-500">
-                <div class="flex justify-end gap-2 mt-6">
-                    <button type="button" onclick="closeModal('truck-modal')" class="px-4 py-2 text-slate-500">Cancel</button>
-                    <button type="submit" class="px-6 py-2 bg-blue-600 text-white rounded-lg">Save</button>
-                </div>
-            </form>
+  <!-- ===== SIDEBAR ===== -->
+  <aside class="w-64 bg-slate-900 text-white flex flex-col shadow-xl flex-shrink-0">
+    <div class="p-6 border-b border-slate-700">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 bg-blue-600 rounded-lg flex items-center justify-center text-lg">🚛</div>
+        <div>
+          <h1 class="text-base font-bold text-white leading-tight">Transport ERP</h1>
+          <p class="text-xs text-slate-500">Fleet Manager</p>
         </div>
+      </div>
     </div>
 
-    <script>
-        function showPage(pageId) {
-            // Hide all pages
-            document.querySelectorAll('.page-content').forEach(p => p.classList.add('hidden'));
-            // Remove active class from all nav items
-            document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
-            
-            // Show current page
-            document.getElementById(pageId + '-page').classList.remove('hidden');
-            document.getElementById('nav-' + pageId).classList.add('active');
-            
-            // Update Header Title
-            const titles = { 'dashboard': 'Dashboard Overview', 'trucks': 'Truck Management', 'drivers': 'Driver Records', 'trips': 'Trip Planner', 'reports': 'Financial Reports' };
-            document.getElementById('page-title').innerText = titles[pageId];
-        }
+    <nav class="flex-1 px-3 py-4 space-y-1">
+      <div onclick="showPage('dashboard')" id="nav-dashboard" class="nav-item active">📊 Dashboard</div>
+      <div onclick="showPage('trucks')"    id="nav-trucks"    class="nav-item">🚛 Trucks</div>
+      <div onclick="showPage('drivers')"   id="nav-drivers"   class="nav-item">👤 Drivers</div>
+      <div onclick="showPage('trips')"     id="nav-trips"     class="nav-item">📦 Trips</div>
+      <div onclick="showPage('reports')"   id="nav-reports"   class="nav-item">📈 Reports</div>
+    </nav>
 
-        function openModal(id) { document.getElementById(id).classList.remove('hidden'); }
-        function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
-    </script>
-    <script>
-        const API_URL = 'http://localhost:5000/api';
+    <div class="p-4 border-t border-slate-700">
+      <div class="flex items-center gap-3 mb-3">
+        <div class="w-8 h-8 bg-blue-600 rounded-full flex items-center justify-center text-sm font-bold" id="user-avatar">A</div>
+        <div>
+          <p class="text-sm font-semibold text-white" id="user-name">Admin</p>
+          <p class="text-xs text-slate-500">Administrator</p>
+        </div>
+      </div>
+      <button onclick="logout()" class="w-full py-2 rounded-lg bg-red-500/10 text-red-400 hover:bg-red-500 hover:text-white transition text-sm font-medium">
+        Logout
+      </button>
+    </div>
+  </aside>
 
-        // Auth check - agar token nahi toh login pe bhejo
-        function checkAuth() {
-            const token = localStorage.getItem('erp_token');
-            if (!token) {
-                window.location.href = '/login.html';
-            }
-        }
+  <!-- ===== MAIN CONTENT ===== -->
+  <main class="flex-1 overflow-y-auto">
 
-        // Logout
-        function logout() {
-            localStorage.removeItem('erp_token');
-            localStorage.removeItem('erp_user');
-            window.location.href = '/login.html';
-        }
+    <!-- Topbar -->
+    <div class="sticky top-0 z-10 bg-white border-b border-slate-200 px-8 py-4 flex justify-between items-center shadow-sm">
+      <h2 id="page-title" class="text-xl font-bold text-slate-800">Dashboard Overview</h2>
+      <span class="text-xs text-slate-400 bg-slate-100 px-3 py-1 rounded-full">● Live</span>
+    </div>
 
-        // Token helper
-        function getToken() {
-            return localStorage.getItem('erp_token');
-        }
+    <div class="p-8">
 
-        function showPage(pageId) {
-            document.querySelectorAll('.page-content').forEach(p => p.classList.add('hidden'));
-            document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
-            document.getElementById(pageId + '-page').classList.remove('hidden');
-            document.getElementById('nav-' + pageId).classList.add('active');
-            const titles = {
-                'dashboard': 'Dashboard Overview',
-                'trucks': 'Truck Management',
-                'drivers': 'Driver Records',
-                'trips': 'Trip Planner',
-                'reports': 'Financial Reports'
-            };
-            document.getElementById('page-title').innerText = titles[pageId];
-        }
+      <!-- ===== ALERTS ===== -->
+      <div id="alert-box" class="hidden mb-6 bg-amber-50 border border-amber-200 rounded-xl p-4 space-y-1"></div>
 
-        function openModal(id) { document.getElementById(id).classList.remove('hidden'); }
-        function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
+      <!-- ===== DASHBOARD PAGE ===== -->
+      <div id="dashboard-page" class="page-content active space-y-6">
+        <div class="grid grid-cols-4 gap-5">
+          <div class="stat-card">
+            <p class="text-xs font-semibold uppercase text-slate-500 mb-1">Active Trucks</p>
+            <h3 id="stat-trucks" class="text-3xl font-bold text-slate-900">0</h3>
+          </div>
+          <div class="stat-card">
+            <p class="text-xs font-semibold uppercase text-slate-500 mb-1">Active Drivers</p>
+            <h3 id="stat-drivers" class="text-3xl font-bold text-slate-900">0</h3>
+          </div>
+          <div class="stat-card">
+            <p class="text-xs font-semibold uppercase text-slate-500 mb-1">Total Trips</p>
+            <h3 id="stat-trips" class="text-3xl font-bold text-slate-900">0</h3>
+          </div>
+          <div class="stat-card">
+            <p class="text-xs font-semibold uppercase text-slate-500 mb-1">Monthly Profit</p>
+            <h3 id="stat-profit" class="text-3xl font-bold text-emerald-600">₹0</h3>
+          </div>
+        </div>
 
-        // Page load hote hi check karo
-        checkAuth();
-    </script>
+        <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+          <div class="px-6 py-4 border-b border-slate-100">
+            <h4 class="font-bold text-slate-800">Recent Trips</h4>
+          </div>
+          <table class="w-full text-left">
+            <thead class="bg-slate-50 text-xs uppercase text-slate-500 font-bold">
+              <tr>
+                <th class="px-6 py-3">Trip ID</th>
+                <th class="px-6 py-3">Source</th>
+                <th class="px-6 py-3">Destination</th>
+                <th class="px-6 py-3">Status</th>
+                <th class="px-6 py-3 text-right">Profit</th>
+              </tr>
+            </thead>
+            <tbody id="recent-trips-list" class="divide-y divide-slate-100">
+              <tr><td colspan="5" class="px-6 py-8 text-center text-slate-400">Loading...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ===== TRUCKS PAGE ===== -->
+      <div id="trucks-page" class="page-content space-y-4">
+        <div class="flex justify-between items-center">
+          <input id="truck-search" onkeyup="loadTrucks()" type="text" placeholder="🔍 Search trucks..."
+            class="px-4 py-2 border border-slate-200 rounded-lg text-sm outline-none focus:border-blue-400 w-64">
+          <button onclick="openAddTruckModal()"
+            class="bg-blue-600 hover:bg-blue-700 text-white px-5 py-2 rounded-lg text-sm font-semibold transition">
+            + Add Truck
+          </button>
+        </div>
+        <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+          <div id="truck-list-container" class="overflow-x-auto">
+            <p class="text-slate-400 text-center py-10">Loading trucks...</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== DRIVERS PAGE ===== -->
+      <div id="drivers-page" class="page-content space-y-4">
+        <div class="flex justify-between items-center">
+          <input id="driver-search" onkeyup="loadDrivers()" type="text" placeholder="🔍 Search drivers..."
+            class="px-4 py-2 border border-slate-200 rounded-lg text-sm outline-none focus:border-blue-400 w-64">
+          <button onclick="openAddDriverModal()"
+            class="bg-blue-600 hover:bg-blue-700 text-white px-5 py-2 rounded-lg text-sm font-semibold transition">
+            + Add Driver
+          </button>
+        </div>
+        <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+          <div id="driver-list-container" class="overflow-x-auto">
+            <p class="text-slate-400 text-center py-10">Loading drivers...</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== TRIPS PAGE ===== -->
+      <div id="trips-page" class="page-content space-y-4">
+        <div class="flex justify-between items-center">
+          <input id="trip-search" onkeyup="loadTrips()" type="text" placeholder="🔍 Search trips..."
+            class="px-4 py-2 border border-slate-200 rounded-lg text-sm outline-none focus:border-blue-400 w-64">
+          <button onclick="openAddTripModal()"
+            class="bg-blue-600 hover:bg-blue-700 text-white px-5 py-2 rounded-lg text-sm font-semibold transition">
+            + New Trip
+          </button>
+        </div>
+        <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+          <div id="trip-list-container" class="overflow-x-auto">
+            <p class="text-slate-400 text-center py-10">Loading trips...</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== REPORTS PAGE ===== -->
+      <div id="reports-page" class="page-content space-y-6">
+        <div class="flex gap-3 items-center">
+          <select id="report-month" onchange="loadReports()"
+            class="px-4 py-2 border border-slate-200 rounded-lg text-sm outline-none focus:border-blue-400">
+            <option value="1">January</option><option value="2">February</option>
+            <option value="3">March</option><option value="4">April</option>
+            <option value="5">May</option><option value="6">June</option>
+            <option value="7">July</option><option value="8">August</option>
+            <option value="9">September</option><option value="10">October</option>
+            <option value="11">November</option><option value="12">December</option>
+          </select>
+          <select id="report-year" onchange="loadReports()"
+            class="px-4 py-2 border border-slate-200 rounded-lg text-sm outline-none focus:border-blue-400">
+            <option value="2024">2024</option>
+            <option value="2025">2025</option>
+            <option value="2026" selected>2026</option>
+          </select>
+          <button onclick="exportReport()"
+            class="bg-emerald-600 hover:bg-emerald-700 text-white px-5 py-2 rounded-lg text-sm font-semibold transition">
+            Export CSV
+          </button>
+        </div>
+
+        <div class="grid grid-cols-3 gap-5">
+          <div class="stat-card text-center">
+            <p class="text-xs font-semibold uppercase text-slate-500 mb-1">Total Freight</p>
+            <h3 id="report-freight" class="text-2xl font-bold text-blue-600">₹0</h3>
+          </div>
+          <div class="stat-card text-center">
+            <p class="text-xs font-semibold uppercase text-slate-500 mb-1">Total Expenses</p>
+            <h3 id="report-expenses" class="text-2xl font-bold text-red-500">₹0</h3>
+          </div>
+          <div class="stat-card text-center">
+            <p class="text-xs font-semibold uppercase text-slate-500 mb-1">Net Profit</p>
+            <h3 id="report-profit" class="text-2xl font-bold text-emerald-600">₹0</h3>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+          <div class="px-6 py-4 border-b border-slate-100">
+            <h4 class="font-bold text-slate-800">Trip-wise Breakdown</h4>
+          </div>
+          <table class="w-full text-left">
+            <thead class="bg-slate-50 text-xs uppercase text-slate-500 font-bold">
+              <tr>
+                <th class="px-4 py-3">Trip No.</th>
+                <th class="px-4 py-3">Customer</th>
+                <th class="px-4 py-3">Route</th>
+                <th class="px-4 py-3">Freight</th>
+                <th class="px-4 py-3">Expenses</th>
+                <th class="px-4 py-3">Profit</th>
+              </tr>
+            </thead>
+            <tbody id="report-trips-list" class="divide-y divide-slate-100">
+              <tr><td colspan="6" class="px-4 py-8 text-center text-slate-400">Select month to view report</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div><!-- end p-8 -->
+  </main>
+</div>
+
+<!-- ===== TRUCK MODAL ===== -->
+<div id="truck-modal" class="hidden fixed inset-0 bg-black/50 flex items-center justify-center z-50">
+  <div class="bg-white rounded-xl w-[520px] max-h-[90vh] overflow-y-auto shadow-2xl">
+    <div class="flex justify-between items-center px-6 py-4 border-b">
+      <h3 id="truck-modal-title" class="font-bold text-lg">Add New Truck</h3>
+      <button onclick="closeModal('truck-modal')" class="text-slate-400 hover:text-slate-600 text-xl">✕</button>
+    </div>
+    <div class="p-6 space-y-4">
+      <input type="hidden" id="truck-id">
+      <div class="grid grid-cols-2 gap-4">
+        <div>
+          <label class="text-xs font-semibold text-slate-500 uppercase mb-1 block">Truck Number *</label>
+          <input id="truckNo" type="text" placeholder="e.g. DL01AB1234"
+            class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm outline-none focus:border-blue-400">
+        </div>
+        <div>
+          <label class="text-xs font-semibold text-slate-500 uppercase mb-1 block">Model *</label>
+          <input id="truckModel" type="text" placeholder="e.g. Tata 407"
+            class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm outline-none focus:border-blue-400">
+        </div>
+        <div>
+          <label class="text-xs font-semibold text-slate-500 uppercase mb-1 block">Owner Name *</label>
+          <input id="truckOwner" type="text" placeholder="Owner name"
+            class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm outline-none focus:border-blue-400">
+        </div>
+        <div>
+          <label class="text-xs font-semibold text-slate-500 uppercase mb-1 block">Owner Phone</label>
+          <input id="truckPhone" type="text" placeholder="Phone number"
+            class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm outline-none focus:border-blue-400">
+        </div>
+        <div>
+          <label class="text-xs font-semibold text-slate-500 uppercase mb-1 block">Insurance Expiry *</label>
+          <input id="truckInsurance" type="date"
+            class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm outline-none focus:border-blue-400">
+        </div>
+        <div>
+          <label class="text-xs font-semibold text-slate-500 uppercase mb-1 block">Fitness Expiry *</label>
+          <input id="truckFitness" type="date"
+            class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm outline-none focus:border-blue-400">
+        </div>
+        <div>
+          <label class="text-xs font-semibold text-slate-500 uppercase mb-1 block">Status</label>
+          <select id="truckStatus"
+            class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm outline-none focus:border-blue-400">
+            <option value="Active">Active</option>
+            <option value="Repair">Repair</option>
+            <option value="Sold">Sold</option>
+          </select>
+        </div>
+      </div>
+    </div>
+    <div class="px-6 py-4 border-t flex justify-end gap-3">
+      <button onclick="closeModal('truck-modal')" class="px-4 py-2 text-slate-500 hover:text-slate-700 text-sm">Cancel</button>
+      <button onclick="saveTruck()" class="px-6 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-sm font-semibold">Save Truck</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== DRIVER MODAL ===== -->
+<div id="driver-modal" class="hidden fixed inset-0 bg-black/50 flex items-center justify-center z-50">
+  <div class="bg-white rounded-xl w-[520px] max-h-[90vh] overflow-y-auto shadow-2xl">
+    <div class="flex justify-between items-center px-6 py-4 border-b">
+      <h3 id="driver-modal-title" class="font-bold text-lg">Add New Driver</h3>
+      <button onclick="closeModal('driver-modal')" class="text-slate-400 hover:text-slate-600 text-xl">✕</button>
+    </div>
+    <div class="p-6 space-y-4">
+      <input type="hidden" id="driver-id">
+      <div class="grid grid-cols-2 gap-4">
+        <div>
+          <label class="text-xs font-semibold text-slate-500 uppercase mb-1 block">Full Name *</label>
+          <input id="driverName" type="text" placeholder="Driver name"
+            class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm outline-none focus:border-blue-400">
+        </div>
+        <div>
+          <label class="text-xs font-semibold text-slate-500 uppercase mb-1 block">Phone *</label>
+          <input id="driverPhone" type="text" placeholder="Phone number"
+            class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm outline-none focus:border-blue-400">
+        </div>
+        <div>
+          <label class="text-xs font-semibold text-slate-500 uppercase mb-1 block">License Number *</label>
+          <input id="driverLicense" type="text" placeholder="License number"
+            class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm outline-none focus:border-blue-400">
+        </div>
+        <div>
+          <label class="text-xs font-semibold text-slate-500 uppercase mb-1 block">License Expiry *</label>
+          <input id="driverLicenseExpiry" type="date"
+            class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm outline-none focus:border-blue-400">
+        </div>
+        <div>
+          <label class="text-xs font-semibold text-slate-500 uppercase mb-1 block">Salary *</label>
+          <input id="driverSalary" type="number" placeholder="Monthly salary"
+            class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm outline-none focus:border-blue-400">
+        </div>
+        <div>
+          <label class="text-xs font-semibold text-slate-500 uppercase mb-1 block">Status</label>
+          <select id="driverStatus"
+            class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm outline-none focus:border-blue-400">
+            <option value="Active">Active</option>
+            <option value="Inactive">Inactive</option>
+          </select>
+        </div>
+      </div>
+    </div>
+    <div class="px-6 py-4 border-t flex justify-end gap-3">
+      <button onclick="closeModal('driver-modal')" class="px-4 py-2 text-slate-500 text-sm">Cancel</button>
+      <button onclick="saveDriver()" class="px-6 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-sm font-semibold">Save Driver</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== TRIP MODAL ===== -->
+<div id="trip-modal" class="hidden fixed inset-0 bg-black/50 flex items-center justify-center z-50">
+  <div class="bg-white rounded-xl w-[560px] max-h-[90vh] overflow-y-auto shadow-2xl">
+    <div class="flex justify-between items-center px-6 py-4 border-b">
+      <h3 id="trip-modal-title" class="font-bold text-lg">Create New Trip</h3>
+      <button onclick="closeModal('trip-modal')" class="text-slate-400 hover:text-slate-600 text-xl">✕</button>
+    </div>
+    <div class="p-6 space-y-4">
+      <input type="hidden" id="trip-id">
+      <div class="grid grid-cols-2 gap-4">
+        <div>
+          <label class="text-xs font-semibold text-slate-500 uppercase mb-1 block">Truck *</label>
+          <select id="tripTruck"
+            class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm outline-none focus:border-blue-400">
+            <option value="">Select Truck</option>
+          </select>
+        </div>
+        <div>
+          <label class="text-xs font-semibold text-slate-500 uppercase mb-1 block">Driver *</label>
+          <select id="tripDriver"
+            class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm outline-none focus:border-blue-400">
+            <option value="">Select Driver</option>
+          </select>
+        </div>
+        <div>
+          <label class="text-xs font-semibold text-slate-500 uppercase mb-1 block">Customer Name *</label>
+          <input id="tripCustomer" type="text" placeholder="Customer name"
+            class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm outline-none focus:border-blue-400">
+        </div>
+        <div>
+          <label class="text-xs font-semibold text-slate-500 uppercase mb-1 block">Goods Type *</label>
+          <input id="tripGoods" type="text" placeholder="e.g. Electronics"
+            class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm outline-none focus:border-blue-400">
+        </div>
+        <div>
+          <label class="text-xs font-semibold text-slate-500 uppercase mb-1 block">Source *</label>
+          <input id="tripSource" type="text" placeholder="From city"
+            class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm outline-none focus:border-blue-400">
+        </div>
+        <div>
+          <label class="text-xs font-semibold text-slate-500 uppercase mb-1 block">Destination *</label>
+          <input id="tripDestination" type="text" placeholder="To city"
+            class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm outline-none focus:border-blue-400">
+        </div>
+        <div>
+          <label class="text-xs font-semibold text-slate-500 uppercase mb-1 block">Freight Amount *</label>
+          <input id="tripFreight" type="number" placeholder="Amount in ₹"
+            class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm outline-none focus:border-blue-400">
+        </div>
+        <div>
+          <label class="text-xs font-semibold text-slate-500 uppercase mb-1 block">Trip Date *</label>
+          <input id="tripDate" type="date"
+            class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm outline-none focus:border-blue-400">
+        </div>
+        <div class="col-span-2">
+          <label class="text-xs font-semibold text-slate-500 uppercase mb-1 block">Delivery Status</label>
+          <select id="tripStatus"
+            class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm outline-none focus:border-blue-400">
+            <option value="Pending">Pending</option>
+            <option value="In Transit">In Transit</option>
+            <option value="Delivered">Delivered</option>
+            <option value="Cancelled">Cancelled</option>
+          </select>
+        </div>
+      </div>
+    </div>
+    <div class="px-6 py-4 border-t flex justify-end gap-3">
+      <button onclick="closeModal('trip-modal')" class="px-4 py-2 text-slate-500 text-sm">Cancel</button>
+      <button onclick="saveTrip()" class="px-6 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-sm font-semibold">Save Trip</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== VIEW TRIP + EXPENSE MODAL ===== -->
+<div id="view-trip-modal" class="hidden fixed inset-0 bg-black/50 flex items-center justify-center z-50">
+  <div class="bg-white rounded-xl w-[560px] max-h-[90vh] overflow-y-auto shadow-2xl">
+    <div class="flex justify-between items-center px-6 py-4 border-b">
+      <h3 id="view-trip-title" class="font-bold text-lg">Trip Details</h3>
+      <button onclick="closeModal('view-trip-modal')" class="text-slate-400 hover:text-slate-600 text-xl">✕</button>
+    </div>
+    <div class="p-6">
+      <input type="hidden" id="expense-trip-id">
+      <div id="view-trip-details"></div>
+
+      <!-- Add Expense -->
+      <div class="mt-5 pt-5 border-t">
+        <h4 class="font-bold text-sm mb-3">+ Add Expense</h4>
+        <div class="grid grid-cols-2 gap-3">
+          <select id="expenseCategory"
+            class="px-3 py-2 border border-slate-200 rounded-lg text-sm outline-none focus:border-blue-400">
+            <option value="">Select Category</option>
+            <option value="Diesel">Diesel</option>
+            <option value="Toll">Toll</option>
+            <option value="Driver Advance">Driver Advance</option>
+            <option value="Repair">Repair</option>
+            <option value="Loading/Unloading">Loading/Unloading</option>
+            <option value="Other">Other</option>
+          </select>
+          <input id="expenseAmount" type="number" placeholder="Amount ₹"
+            class="px-3 py-2 border border-slate-200 rounded-lg text-sm outline-none focus:border-blue-400">
+          <input id="expenseDesc" type="text" placeholder="Description (optional)"
+            class="col-span-2 px-3 py-2 border border-slate-200 rounded-lg text-sm outline-none focus:border-blue-400">
+        </div>
+        <button onclick="addExpense()"
+          class="mt-3 w-full py-2 bg-red-500 hover:bg-red-600 text-white rounded-lg text-sm font-semibold transition">
+          Add Expense
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
 </body>
 </html>
