@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transport ERP | Fleet Manager</title>
+    <!-- Sahi Tailwind CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome for Professional Icons -->
+    <link rel="stylesheet" href="https://cloudflare.com">
+    <style>
+        @import url('https://googleapis.com');
+        body { font-family: 'Inter', sans-serif; }
+        .nav-item { @apply flex items-center px-4 py-3 rounded-lg text-slate-400 hover:bg-slate-800 hover:text-blue-400 transition-all cursor-pointer; }
+        .nav-item.active { @apply bg-blue-600 text-white hover:bg-blue-600 hover:text-white; }
+        .stat-card { @apply bg-white p-6 rounded-xl border border-slate-200 shadow-sm; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800">
+    <div class="flex h-screen overflow-hidden">
+        <!-- Sidebar -->
+        <aside class="w-64 bg-slate-900 text-white flex flex-col shadow-xl">
+            <div class="p-6 text-center border-b border-slate-700">
+                <h1 class="text-2xl font-bold tracking-tight text-blue-400">
+                    <i class="fas fa-truck-moving mr-2"></i>TRUCK-ERP
+                </h1>
+            </div>
+            <nav class="flex-1 px-4 py-6 space-y-2">
+                <div onclick="showPage('dashboard')" id="nav-dashboard" class="nav-item active"><i class="fas fa-chart-line mr-3"></i>Dashboard</div>
+                <div onclick="showPage('trucks')" id="nav-trucks" class="nav-item"><i class="fas fa-truck mr-3"></i>Trucks</div>
+                <div onclick="showPage('drivers')" id="nav-drivers" class="nav-item"><i class="fas fa-users mr-3"></i>Drivers</div>
+                <div onclick="showPage('trips')" id="nav-trips" class="nav-item"><i class="fas fa-route mr-3"></i>Trips</div>
+                <div onclick="showPage('reports')" id="nav-reports" class="nav-item"><i class="fas fa-file-invoice-dollar mr-3"></i>Reports</div>
+            </nav>
+            <div class="p-4 border-t border-slate-700">
+                <button onclick="logout()" class="w-full bg-red-500/10 text-red-400 hover:bg-red-500 hover:text-white py-2 rounded-lg transition-all">
+                    <i class="fas fa-sign-out-alt mr-2"></i>Logout
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="flex-1 overflow-y-auto p-8">
+            <!-- Header -->
+            <header class="flex justify-between items-center mb-8">
+                <h2 id="page-title" class="text-3xl font-extrabold text-slate-900">Dashboard Overview</h2>
+                <div class="flex items-center space-x-4">
+                    <span class="text-sm font-medium text-slate-500 font-bold text-blue-600">Admin Live</span>
+                    <img src="https://ui-avatars.com" class="w-10 h-10 rounded-full border-2 border-white shadow-sm">
+                </div>
+            </header>
+
+            <!-- Dashboard Page -->
+            <div id="dashboard-page" class="page-content space-y-6">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="stat-card">
+                        <p class="text-slate-500 text-sm font-semibold uppercase">Total Trucks</p>
+                        <h3 id="truck-count" class="text-3xl font-bold mt-1 text-slate-900">0</h3>
+                    </div>
+                    <div class="stat-card">
+                        <p class="text-slate-500 text-sm font-semibold uppercase">Active Trips</p>
+                        <h3 class="text-3xl font-bold mt-1 text-emerald-600">0</h3>
+                    </div>
+                    <div class="stat-card">
+                        <p class="text-slate-500 text-sm font-semibold uppercase">Monthly Profit</p>
+                        <h3 class="text-3xl font-bold mt-1 text-blue-600">₹0</h3>
+                    </div>
+                </div>
+                <!-- Recent Trips Table -->
+                <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+                    <div class="p-5 border-b border-slate-100 flex justify-between items-center">
+                        <h4 class="font-bold text-lg">Recent Shipments</h4>
+                    </div>
+                    <table class="w-full text-left">
+                        <thead class="bg-slate-50 text-slate-500 text-xs uppercase font-bold">
+                            <tr>
+                                <th class="px-6 py-4 text-blue-600">Trip ID</th>
+                                <th class="px-6 py-4">Source</th>
+                                <th class="px-6 py-4">Destination</th>
+                                <th class="px-6 py-4">Status</th>
+                                <th class="px-6 py-4 text-right">Profit</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-100" id="recent-trips-list">
+                            <!-- Data injected via JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Page: Truck Management -->
+            <div id="trucks-page" class="page-content hidden space-y-6">
+                <div class="flex justify-between items-center">
+                    <h3 class="text-xl font-bold">Active Fleet</h3>
+                    <button onclick="openModal('truck-modal')" class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded-lg font-semibold shadow-lg shadow-blue-200 transition-all">
+                        + Register Truck
+                    </button>
+                </div>
+                <div id="truck-list-container" class="bg-white rounded-xl border border-slate-200 p-4">
+                    <!-- Truck list will appear here -->
+                    <p class="text-slate-400 text-center py-10">No trucks found. Add one to get started.</p>
+                </div>
+            </div>
+
+            <!-- Page: Driver Management -->
+            <div id="drivers-page" class="page-content hidden space-y-6">
+                <h3 class="text-xl font-bold">Driver Records</h3>
+                <!-- Add Driver Logic here -->
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal for Adding Truck -->
+    <div id="truck-modal" class="hidden fixed inset-0 bg-black/50 flex items-center justify-center z-50">
+        <div class="bg-white p-8 rounded-xl w-[500px] shadow-2xl">
+            <h2 class="text-xl font-bold mb-4">Add New Truck</h2>
+            <form id="truck-form" class="space-y-4">
+                <input type="text" id="truckNo" placeholder="Truck Number (e.g. HR-55-1234)" class="w-full p-2 border rounded-lg outline-none focus:border-blue-500">
+                <input type="text" id="truckModel" placeholder="Model" class="w-full p-2 border rounded-lg outline-none focus:border-blue-500">
+                <div class="flex justify-end gap-2 mt-6">
+                    <button type="button" onclick="closeModal('truck-modal')" class="px-4 py-2 text-slate-500">Cancel</button>
+                    <button type="submit" class="px-6 py-2 bg-blue-600 text-white rounded-lg">Save</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        function showPage(pageId) {
+            // Hide all pages
+            document.querySelectorAll('.page-content').forEach(p => p.classList.add('hidden'));
+            // Remove active class from all nav items
+            document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+            
+            // Show current page
+            document.getElementById(pageId + '-page').classList.remove('hidden');
+            document.getElementById('nav-' + pageId).classList.add('active');
+            
+            // Update Header Title
+            const titles = { 'dashboard': 'Dashboard Overview', 'trucks': 'Truck Management', 'drivers': 'Driver Records', 'trips': 'Trip Planner', 'reports': 'Financial Reports' };
+            document.getElementById('page-title').innerText = titles[pageId];
+        }
+
+        function openModal(id) { document.getElementById(id).classList.remove('hidden'); }
+        function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
+    </script>
+    <script>
+        const API_URL = 'http://localhost:5000/api';
+
+        // Auth check - agar token nahi toh login pe bhejo
+        function checkAuth() {
+            const token = localStorage.getItem('erp_token');
+            if (!token) {
+                window.location.href = '/login.html';
+            }
+        }
+
+        // Logout
+        function logout() {
+            localStorage.removeItem('erp_token');
+            localStorage.removeItem('erp_user');
+            window.location.href = '/login.html';
+        }
+
+        // Token helper
+        function getToken() {
+            return localStorage.getItem('erp_token');
+        }
+
+        function showPage(pageId) {
+            document.querySelectorAll('.page-content').forEach(p => p.classList.add('hidden'));
+            document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+            document.getElementById(pageId + '-page').classList.remove('hidden');
+            document.getElementById('nav-' + pageId).classList.add('active');
+            const titles = {
+                'dashboard': 'Dashboard Overview',
+                'trucks': 'Truck Management',
+                'drivers': 'Driver Records',
+                'trips': 'Trip Planner',
+                'reports': 'Financial Reports'
+            };
+            document.getElementById('page-title').innerText = titles[pageId];
+        }
+
+        function openModal(id) { document.getElementById(id).classList.remove('hidden'); }
+        function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
+
+        // Page load hote hi check karo
+        checkAuth();
+    </script>
+</body>
+</html>
