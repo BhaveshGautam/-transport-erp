@@ -20,7 +20,7 @@ const app = express();
 // Frontend static files serve karo
 app.use(express.static(path.join(__dirname, '../frontend')));
 
-app.use(cors({ origin: '*' }));
+app.use(cors());
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
