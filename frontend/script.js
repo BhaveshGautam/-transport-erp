@@ -75,28 +75,39 @@ const PAGE_META = {
   trips:     { title: 'Trip Management',      sub: 'Track and manage all shipments.' },
   reports:   { title: 'Financial Reports',    sub: 'Monthly income, expense and profit analysis.' },
 };
-
 function showPage(pageId) {
+
+  // sab pages hide
   document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
   document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
 
-  const page = document.getElementById(`${pageId}-page`);
-  if (page) page.classList.add('active');
+  // selected page show
+  const page = document.getElementById(pageId + '-page');
+  if (page) {
+    page.classList.add('active');
+  } else {
+    console.log(pageId + " page not found ❌");
+  }
 
-  const nav = document.getElementById(`nav-${pageId}`);
+  // nav active
+  const nav = document.getElementById('nav-' + pageId);
   if (nav) nav.classList.add('active');
 
+  // page title
   const meta = PAGE_META[pageId] || { title: pageId, sub: '' };
   document.getElementById('page-title').textContent = meta.title;
   document.getElementById('page-subtitle').textContent = meta.sub;
 
+  // existing pages
   if (pageId === 'dashboard') loadDashboard();
   if (pageId === 'trucks')    loadTrucks();
   if (pageId === 'drivers')   loadDrivers();
   if (pageId === 'trips')     loadTrips();
   if (pageId === 'reports')   loadReports();
-}
 
+  // 🔥 analytics (tera new feature)
+  if (pageId === 'analytics') loadAnalytics();
+}
 
 function formatINR(amount) {
   if (amount === null || amount === undefined || isNaN(amount)) return '₹0';

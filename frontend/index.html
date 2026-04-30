@@ -1,635 +1,703 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Transport ERP | Fleet & Expense Manager</title>
   <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
+
 <body>
 
-<div class="app-wrapper">
+  <div class="app-wrapper">
 
-  <!-- ══════════════════════════════════════
+    <!-- ══════════════════════════════════════
        SIDEBAR
   ══════════════════════════════════════ -->
-  <aside class="sidebar">
+    <aside class="sidebar">
 
-    <!-- Logo -->
-    <div class="sidebar-logo">
-      <div class="logo-icon">
-        <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M1 3h15v13H1z"/><path d="M16 8h4l3 3v5h-7V8z"/>
-          <circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/>
-        </svg>
-      </div>
-      <div class="logo-text">
-        <h2>Transport ERP</h2>
-        <p>Fleet Manager</p>
-      </div>
-    </div>
-
-    <!-- Navigation -->
-    <nav class="sidebar-nav">
-      <div class="nav-section-label">Main Menu</div>
-
-      <div class="nav-item active" id="nav-dashboard" onclick="showPage('dashboard')">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/>
-          <rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/>
-        </svg>
-        Dashboard
+      <!-- Logo -->
+      <div class="sidebar-logo">
+        <div class="logo-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <path d="M1 3h15v13H1z" />
+            <path d="M16 8h4l3 3v5h-7V8z" />
+            <circle cx="5.5" cy="18.5" r="2.5" />
+            <circle cx="18.5" cy="18.5" r="2.5" />
+          </svg>
+        </div>
+        <div class="logo-text">
+          <h2>Transport ERP</h2>
+          <p>Fleet Manager</p>
+        </div>
       </div>
 
-      <div class="nav-item" id="nav-trucks" onclick="showPage('trucks')">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M1 3h15v13H1z"/><path d="M16 8h4l3 3v5h-7V8z"/>
-          <circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/>
-        </svg>
-        Trucks
+      <!-- Navigation -->
+      <nav class="sidebar-nav">
+        <div class="nav-section-label">Main Menu</div>
+
+        <div class="nav-item active" id="nav-dashboard" onclick="showPage('dashboard')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="7" />
+            <rect x="14" y="3" width="7" height="7" />
+            <rect x="3" y="14" width="7" height="7" />
+            <rect x="14" y="14" width="7" height="7" />
+          </svg>
+          Dashboard
+        </div>
+
+        <div class="nav-item" id="nav-trucks" onclick="showPage('trucks')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <path d="M1 3h15v13H1z" />
+            <path d="M16 8h4l3 3v5h-7V8z" />
+            <circle cx="5.5" cy="18.5" r="2.5" />
+            <circle cx="18.5" cy="18.5" r="2.5" />
+          </svg>
+          Trucks
+        </div>
+
+        <div class="nav-item" id="nav-drivers" onclick="showPage('drivers')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+            <circle cx="12" cy="7" r="4" />
+          </svg>
+          Drivers
+        </div>
+
+        <div class="nav-item" id="nav-trips" onclick="showPage('trips')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <path d="M5 12h14" />
+            <path d="M12 5l7 7-7 7" />
+          </svg>
+          Trips
+        </div>
+
+        <div class="nav-item" id="nav-reports" onclick="showPage('reports')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <line x1="18" y1="20" x2="18" y2="10" />
+            <line x1="12" y1="20" x2="12" y2="4" />
+            <line x1="6" y1="20" x2="6" y2="14" />
+          </svg>
+          Reports
+        </div>
+        <div class="nav-section-label">Account</div>
+
+        <div class="nav-item" onclick="logout()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+            <polyline points="16 17 21 12 16 7" />
+            <line x1="21" y1="12" x2="9" y2="12" />
+          </svg>
+          Logout
+        </div>
+      </nav>
+
+      <!-- User Info -->
+      <div class="sidebar-user">
+        <div class="user-avatar" id="sidebar-avatar">A</div>
+        <div class="user-info">
+          <div class="name" id="sidebar-user-name">Admin</div>
+          <div class="role">Administrator</div>
+        </div>
+        <div class="online-dot" title="Online"></div>
       </div>
 
-      <div class="nav-item" id="nav-drivers" onclick="showPage('drivers')">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
-          <circle cx="12" cy="7" r="4"/>
-        </svg>
-        Drivers
-      </div>
+    </aside>
 
-      <div class="nav-item" id="nav-trips" onclick="showPage('trips')">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M5 12h14"/><path d="M12 5l7 7-7 7"/>
-        </svg>
-        Trips
-      </div>
-
-      <div class="nav-item" id="nav-reports" onclick="showPage('reports')">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <line x1="18" y1="20" x2="18" y2="10"/>
-          <line x1="12" y1="20" x2="12" y2="4"/>
-          <line x1="6" y1="20" x2="6" y2="14"/>
-        </svg>
-        Reports
-      </div>
-
-      <div class="nav-section-label">Account</div>
-
-      <div class="nav-item" onclick="logout()">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
-          <polyline points="16 17 21 12 16 7"/>
-          <line x1="21" y1="12" x2="9" y2="12"/>
-        </svg>
-        Logout
-      </div>
-    </nav>
-
-    <!-- User Info -->
-    <div class="sidebar-user">
-      <div class="user-avatar" id="sidebar-avatar">A</div>
-      <div class="user-info">
-        <div class="name" id="sidebar-user-name">Admin</div>
-        <div class="role">Administrator</div>
-      </div>
-      <div class="online-dot" title="Online"></div>
-    </div>
-
-  </aside>
-
-  <!-- ══════════════════════════════════════
+    <!-- ══════════════════════════════════════
        MAIN CONTENT
   ══════════════════════════════════════ -->
-  <div class="main-content">
+    <div class="main-content">
 
-    <!-- Topbar -->
-    <div class="topbar">
-      <div class="topbar-left">
-        <div class="page-heading" id="page-title">Dashboard Overview</div>
-        <div class="page-sub" id="page-subtitle">Welcome back! Here's what's happening.</div>
+      <!-- Topbar -->
+      <div class="topbar">
+        <div class="topbar-left">
+          <div class="page-heading" id="page-title">Dashboard Overview</div>
+          <div class="page-sub" id="page-subtitle">Welcome back! Here's what's happening.</div>
+        </div>
+        <div class="topbar-right">
+          <div class="search-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8" />
+              <path d="m21 21-4.35-4.35" />
+            </svg>
+            <input type="text" placeholder="Search anything...">
+          </div>
+          <div class="topbar-icon-btn" title="Notifications">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round">
+              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+              <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+            </svg>
+            <div class="notif-dot"></div>
+          </div>
+          <div class="topbar-avatar" id="topbar-avatar" title="Profile">A</div>
+        </div>
       </div>
-      <div class="topbar-right">
-        <div class="search-box">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
-          </svg>
-          <input type="text" placeholder="Search anything...">
+
+      <!-- Page Area -->
+      <div class="page-area">
+
+        <!-- Alerts -->
+        <div id="alerts-wrap" class="alerts-wrap" style="display:none;"></div>
+
+        <!-- ════════ DASHBOARD PAGE ════════ -->
+        <div id="dashboard-page" class="page active">
+
+          <!-- Stat Cards -->
+          <div class="stats-grid">
+            <div class="stat-card blue">
+              <div class="stat-card-row">
+                <div>
+                  <div class="stat-label">Active Trucks</div>
+                  <div class="stat-value" id="stat-trucks">—</div>
+                </div>
+                <div class="stat-icon blue">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <path d="M1 3h15v13H1z" />
+                    <path d="M16 8h4l3 3v5h-7V8z" />
+                    <circle cx="5.5" cy="18.5" r="2.5" />
+                    <circle cx="18.5" cy="18.5" r="2.5" />
+                  </svg>
+                </div>
+              </div>
+              <div class="stat-sub">Total fleet vehicles</div>
+            </div>
+
+            <div class="stat-card green">
+              <div class="stat-card-row">
+                <div>
+                  <div class="stat-label">Active Drivers</div>
+                  <div class="stat-value" id="stat-drivers">—</div>
+                </div>
+                <div class="stat-icon green">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                    <circle cx="12" cy="7" r="4" />
+                  </svg>
+                </div>
+              </div>
+              <div class="stat-sub">On active payroll</div>
+            </div>
+
+            <div class="stat-card amber">
+              <div class="stat-card-row">
+                <div>
+                  <div class="stat-label">Total Trips</div>
+                  <div class="stat-value" id="stat-trips">—</div>
+                </div>
+                <div class="stat-icon amber">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <path d="M5 12h14" />
+                    <path d="M12 5l7 7-7 7" />
+                  </svg>
+                </div>
+              </div>
+              <div class="stat-sub" id="stat-trips-sub">This month</div>
+            </div>
+
+            <div class="stat-card purple">
+              <div class="stat-card-row">
+                <div>
+                  <div class="stat-label">Monthly Profit</div>
+                  <div class="stat-value inr" id="stat-profit">—</div>
+                </div>
+                <div class="stat-icon purple">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <line x1="12" y1="1" x2="12" y2="23" />
+                    <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+                  </svg>
+                </div>
+              </div>
+              <div class="stat-sub" id="stat-profit-sub">Net earnings</div>
+            </div>
+          </div>
+
+          <!-- Dashboard Grid -->
+          <div class="dash-grid">
+
+            <!-- Recent Trips Table -->
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title">Recent Trips</div>
+                <button class="btn-link" onclick="showPage('trips')">View all →</button>
+              </div>
+              <div class="table-wrap">
+                <table class="erp-table">
+                  <thead>
+                    <tr>
+                      <th>Trip ID</th>
+                      <th>Customer</th>
+                      <th>Source</th>
+                      <th>Destination</th>
+                      <th>Driver</th>
+                      <th>Status</th>
+                      <th>Profit</th>
+                    </tr>
+                  </thead>
+                  <tbody id="recent-trips-list">
+                    <tr>
+                      <td colspan="7">
+                        <div class="loading-wrap">
+                          <div class="spinner"></div> Loading...
+                        </div>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Right Column -->
+            <div class="quick-stats">
+
+              <!-- Monthly Summary -->
+              <div class="summary-card">
+                <div class="card-header" style="padding:14px 18px;">
+                  <div class="card-title" style="font-size:14px;">This Month</div>
+                </div>
+                <div class="card-body" style="padding:12px 16px 14px;">
+                  <div class="summary-row income">
+                    <span class="s-label">Freight Income</span>
+                    <span class="s-value" id="qs-freight">₹0</span>
+                  </div>
+                  <div class="summary-row expense">
+                    <span class="s-label">Total Expenses</span>
+                    <span class="s-value" id="qs-expenses">₹0</span>
+                  </div>
+                  <div class="summary-row profit">
+                    <span class="s-label">Net Profit</span>
+                    <span class="s-value" id="qs-profit">₹0</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
-        <div class="topbar-icon-btn" title="Notifications">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
-            <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
-          </svg>
-          <div class="notif-dot"></div>
-        </div>
-        <div class="topbar-avatar" id="topbar-avatar" title="Profile">A</div>
-      </div>
-    </div>
-
-    <!-- Page Area -->
-    <div class="page-area">
-
-      <!-- Alerts -->
-      <div id="alerts-wrap" class="alerts-wrap" style="display:none;"></div>
-
-      <!-- ════════ DASHBOARD PAGE ════════ -->
-      <div id="dashboard-page" class="page active">
-
-        <!-- Stat Cards -->
-        <div class="stats-grid">
-          <div class="stat-card blue">
-            <div class="stat-card-row">
-              <div>
-                <div class="stat-label">Active Trucks</div>
-                <div class="stat-value" id="stat-trucks">—</div>
-              </div>
-              <div class="stat-icon blue">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M1 3h15v13H1z"/><path d="M16 8h4l3 3v5h-7V8z"/>
-                  <circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/>
-                </svg>
-              </div>
+        <!-- ════════ TRUCKS PAGE ════════ -->
+        <div id="trucks-page" class="page">
+          <div class="page-header">
+            <div class="page-header-left">
+              <h2>Truck Management</h2>
+              <p>Manage your entire fleet from here</p>
             </div>
-            <div class="stat-sub">Total fleet vehicles</div>
+            <div class="page-header-right">
+              <div class="input-search">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <circle cx="11" cy="11" r="8" />
+                  <path d="m21 21-4.35-4.35" />
+                </svg>
+                <input type="text" id="truck-search" placeholder="Search trucks..." onkeyup="loadTrucks()">
+              </div>
+              <button class="btn btn-primary" onclick="openAddTruckModal()">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <line x1="12" y1="5" x2="12" y2="19" />
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                </svg>
+                Add Truck
+              </button>
+            </div>
           </div>
-
-          <div class="stat-card green">
-            <div class="stat-card-row">
-              <div>
-                <div class="stat-label">Active Drivers</div>
-                <div class="stat-value" id="stat-drivers">—</div>
-              </div>
-              <div class="stat-icon green">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
-                  <circle cx="12" cy="7" r="4"/>
-                </svg>
+          <div class="card">
+            <div class="table-wrap">
+              <div id="truck-list-container">
+                <div class="loading-wrap">
+                  <div class="spinner"></div> Loading trucks...
+                </div>
               </div>
             </div>
-            <div class="stat-sub">On active payroll</div>
-          </div>
-
-          <div class="stat-card amber">
-            <div class="stat-card-row">
-              <div>
-                <div class="stat-label">Total Trips</div>
-                <div class="stat-value" id="stat-trips">—</div>
-              </div>
-              <div class="stat-icon amber">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M5 12h14"/><path d="M12 5l7 7-7 7"/>
-                </svg>
-              </div>
-            </div>
-            <div class="stat-sub" id="stat-trips-sub">This month</div>
-          </div>
-
-          <div class="stat-card purple">
-            <div class="stat-card-row">
-              <div>
-                <div class="stat-label">Monthly Profit</div>
-                <div class="stat-value inr" id="stat-profit">—</div>
-              </div>
-              <div class="stat-icon purple">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <line x1="12" y1="1" x2="12" y2="23"/>
-                  <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
-                </svg>
-              </div>
-            </div>
-            <div class="stat-sub" id="stat-profit-sub">Net earnings</div>
           </div>
         </div>
 
-        <!-- Dashboard Grid -->
-        <div class="dash-grid">
+        <!-- ════════ DRIVERS PAGE ════════ -->
+        <div id="drivers-page" class="page">
+          <div class="page-header">
+            <div class="page-header-left">
+              <h2>Driver Management</h2>
+              <p>Manage all your drivers and their records</p>
+            </div>
+            <div class="page-header-right">
+              <div class="input-search">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <circle cx="11" cy="11" r="8" />
+                  <path d="m21 21-4.35-4.35" />
+                </svg>
+                <input type="text" id="driver-search" placeholder="Search drivers..." onkeyup="loadDrivers()">
+              </div>
+              <button class="btn btn-primary" onclick="openAddDriverModal()">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <line x1="12" y1="5" x2="12" y2="19" />
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                </svg>
+                Add Driver
+              </button>
+            </div>
+          </div>
+          <div class="card">
+            <div class="table-wrap">
+              <div id="driver-list-container">
+                <div class="loading-wrap">
+                  <div class="spinner"></div> Loading drivers...
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
 
-          <!-- Recent Trips Table -->
+        <!-- ════════ TRIPS PAGE ════════ -->
+        <div id="trips-page" class="page">
+          <div class="page-header">
+            <div class="page-header-left">
+              <h2>Trip Management</h2>
+              <p>Track and manage all shipments</p>
+            </div>
+            <div class="page-header-right">
+              <div class="input-search">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <circle cx="11" cy="11" r="8" />
+                  <path d="m21 21-4.35-4.35" />
+                </svg>
+                <input type="text" id="trip-search" placeholder="Search trips..." onkeyup="loadTrips()">
+              </div>
+              <button class="btn btn-primary" onclick="openAddTripModal()">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <line x1="12" y1="5" x2="12" y2="19" />
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                </svg>
+                New Trip
+              </button>
+            </div>
+          </div>
+          <div class="card">
+            <div class="table-wrap">
+              <div id="trip-list-container">
+                <div class="loading-wrap">
+                  <div class="spinner"></div> Loading trips...
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- ════════ REPORTS PAGE ════════ -->
+        <div id="reports-page" class="page">
+          <div class="page-header">
+            <div class="page-header-left">
+              <h2>Financial Reports</h2>
+              <p>Monthly income, expense and profit analysis</p>
+            </div>
+            <div class="page-header-right">
+              <select id="report-month" class="form-input" style="width:140px;" onchange="loadReports()">
+                <option value="1">January</option>
+                <option value="2">February</option>
+                <option value="3">March</option>
+                <option value="4">April</option>
+                <option value="5">May</option>
+                <option value="6">June</option>
+                <option value="7">July</option>
+                <option value="8">August</option>
+                <option value="9">September</option>
+                <option value="10">October</option>
+                <option value="11">November</option>
+                <option value="12">December</option>
+              </select>
+
+              <select id="report-year" class="form-input" style="width:100px;" onchange="loadReports()">
+                <option value="2024">2024</option>
+                <option value="2025">2025</option>
+                <option value="2026" selected>2026</option>
+              </select>
+
+              <!-- 🔥 UPDATED BUTTON -->
+              <button class="btn btn-primary" onclick="showPage('analytics')">
+                Export CSV
+              </button>
+            </div>
+          </div>
+
+          <!-- Report Totals -->
+          <div class="report-totals">
+            <div class="report-total-card">
+              <div class="r-label">Total Freight</div>
+              <div class="r-value blue" id="report-freight">₹0</div>
+            </div>
+            <div class="report-total-card">
+              <div class="r-label">Total Expenses</div>
+              <div class="r-value red" id="report-expenses">₹0</div>
+            </div>
+            <div class="report-total-card">
+              <div class="r-label">Net Profit</div>
+              <div class="r-value green" id="report-profit">₹0</div>
+            </div>
+          </div>
+
           <div class="card">
             <div class="card-header">
-              <div class="card-title">Recent Trips</div>
-              <button class="btn-link" onclick="showPage('trips')">View all →</button>
+              <div class="card-title">Trip-wise Breakdown</div>
             </div>
             <div class="table-wrap">
               <table class="erp-table">
                 <thead>
                   <tr>
-                    <th>Trip ID</th>
+                    <th>Trip No.</th>
                     <th>Customer</th>
-                    <th>Source</th>
-                    <th>Destination</th>
-                    <th>Driver</th>
-                    <th>Status</th>
+                    <th>Route</th>
+                    <th>Freight</th>
+                    <th>Expenses</th>
                     <th>Profit</th>
                   </tr>
                 </thead>
-                <tbody id="recent-trips-list">
-                  <tr><td colspan="7">
-                    <div class="loading-wrap"><div class="spinner"></div> Loading...</div>
-                  </td></tr>
+                <tbody id="report-trips-list">
+                  <tr>
+                    <td colspan="6" style="text-align:center;padding:32px;color:#94a3b8;">
+                      Select month to view report
+                    </td>
+                  </tr>
                 </tbody>
               </table>
             </div>
           </div>
-
-          <!-- Right Column -->
-          <div class="quick-stats">
-
-            <!-- Monthly Summary -->
-            <div class="summary-card">
-              <div class="card-header" style="padding:14px 18px;">
-                <div class="card-title" style="font-size:14px;">This Month</div>
-              </div>
-              <div class="card-body" style="padding:12px 16px 14px;">
-                <div class="summary-row income">
-                  <span class="s-label">Freight Income</span>
-                  <span class="s-value" id="qs-freight">₹0</span>
-                </div>
-                <div class="summary-row expense">
-                  <span class="s-label">Total Expenses</span>
-                  <span class="s-value" id="qs-expenses">₹0</span>
-                </div>
-                <div class="summary-row profit">
-                  <span class="s-label">Net Profit</span>
-                  <span class="s-value" id="qs-profit">₹0</span>
-                </div>
-              </div>
-            </div>
         </div>
-      </div>
-      </div>
-      <!-- ════════ TRUCKS PAGE ════════ -->
-      <div id="trucks-page" class="page">
-        <div class="page-header">
-          <div class="page-header-left">
-            <h2>Truck Management</h2>
-            <p>Manage your entire fleet from here</p>
-          </div>
-          <div class="page-header-right">
-            <div class="input-search">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
-              <input type="text" id="truck-search" placeholder="Search trucks..." onkeyup="loadTrucks()">
-            </div>
-            <button class="btn btn-primary" onclick="openAddTruckModal()">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-              Add Truck
-            </button>
-          </div>
-        </div>
-        <div class="card">
-          <div class="table-wrap">
-            <div id="truck-list-container">
-              <div class="loading-wrap"><div class="spinner"></div> Loading trucks...</div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- ════════ DRIVERS PAGE ════════ -->
-      <div id="drivers-page" class="page">
-        <div class="page-header">
-          <div class="page-header-left">
-            <h2>Driver Management</h2>
-            <p>Manage all your drivers and their records</p>
-          </div>
-          <div class="page-header-right">
-            <div class="input-search">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
-              <input type="text" id="driver-search" placeholder="Search drivers..." onkeyup="loadDrivers()">
-            </div>
-            <button class="btn btn-primary" onclick="openAddDriverModal()">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-              Add Driver
-            </button>
-          </div>
-        </div>
-        <div class="card">
-          <div class="table-wrap">
-            <div id="driver-list-container">
-              <div class="loading-wrap"><div class="spinner"></div> Loading drivers...</div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- ════════ TRIPS PAGE ════════ -->
-      <div id="trips-page" class="page">
-        <div class="page-header">
-          <div class="page-header-left">
-            <h2>Trip Management</h2>
-            <p>Track and manage all shipments</p>
-          </div>
-          <div class="page-header-right">
-            <div class="input-search">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
-              <input type="text" id="trip-search" placeholder="Search trips..." onkeyup="loadTrips()">
-            </div>
-            <button class="btn btn-primary" onclick="openAddTripModal()">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-              New Trip
-            </button>
-          </div>
-        </div>
-        <div class="card">
-          <div class="table-wrap">
-            <div id="trip-list-container">
-              <div class="loading-wrap"><div class="spinner"></div> Loading trips...</div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- ════════ REPORTS PAGE ════════ -->
-      <div id="reports-page" class="page">
-        <div class="page-header">
-          <div class="page-header-left">
-            <h2>Financial Reports</h2>
-            <p>Monthly income, expense and profit analysis</p>
-          </div>
-          <div class="page-header-right">
-            <select id="report-month" class="form-input" style="width:140px;" onchange="loadReports()">
-              <option value="1">January</option><option value="2">February</option>
-              <option value="3">March</option><option value="4">April</option>
-              <option value="5">May</option><option value="6">June</option>
-              <option value="7">July</option><option value="8">August</option>
-              <option value="9">September</option><option value="10">October</option>
-              <option value="11">November</option><option value="12">December</option>
-            </select>
-            <select id="report-year" class="form-input" style="width:100px;" onchange="loadReports()">
-              <option value="2024">2024</option>
-              <option value="2025">2025</option>
-              <option value="2026" selected>2026</option>
-            </select>
-            <button class="btn btn-primary" onclick="exportReport()">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-              Export CSV
-            </button>
-          </div>
-        </div>
-
-        <!-- Report Totals -->
-        <div class="report-totals">
-          <div class="report-total-card">
-            <div class="r-label">Total Freight</div>
-            <div class="r-value blue" id="report-freight">₹0</div>
-          </div>
-          <div class="report-total-card">
-            <div class="r-label">Total Expenses</div>
-            <div class="r-value red" id="report-expenses">₹0</div>
-          </div>
-          <div class="report-total-card">
-            <div class="r-label">Net Profit</div>
-            <div class="r-value green" id="report-profit">₹0</div>
-          </div>
-        </div>
-
-        <div class="card">
-          <div class="card-header">
-            <div class="card-title">Trip-wise Breakdown</div>
-          </div>
-          <div class="table-wrap">
-            <table class="erp-table">
-              <thead>
-                <tr>
-                  <th>Trip No.</th>
-                  <th>Customer</th>
-                  <th>Route</th>
-                  <th>Freight</th>
-                  <th>Expenses</th>
-                  <th>Profit</th>
-                </tr>
-              </thead>
-              <tbody id="report-trips-list">
-                <tr><td colspan="6" style="text-align:center;padding:32px;color:#94a3b8;">Select month to view report</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-
-    </div><!-- end page-area -->
+      </div><!-- end page-area -->
   </div><!-- end main-content -->
-</div><!-- end app-wrapper -->
+  </div><!-- end app-wrapper -->
 
-<!-- Toast Container -->
-<div id="toast-container"></div>
-<!-- TRUCK MODAL -->
-<div id="truck-modal" class="modal-overlay">
-  <div class="modal-box">
-    <div class="modal-header">
-      <div class="modal-header-left">
-        <h3 id="truck-modal-title">Add New Truck</h3>
-        <p>Fill in the truck details below</p>
+  <!-- Toast Container -->
+  <div id="toast-container"></div>
+  <!-- TRUCK MODAL -->
+  <div id="truck-modal" class="modal-overlay">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div class="modal-header-left">
+          <h3 id="truck-modal-title">Add New Truck</h3>
+          <p>Fill in the truck details below</p>
+        </div>
+        <button class="modal-close" onclick="closeModal('truck-modal')">✕</button>
       </div>
-      <button class="modal-close" onclick="closeModal('truck-modal')">✕</button>
-    </div>
-    <div class="modal-body">
-      <input type="hidden" id="truck-id">
-      <div class="form-grid-2">
-        <div class="form-group">
-          <label class="form-label">Truck Number <span class="req">*</span></label>
-          <input id="truckNo" type="text" class="form-input" placeholder="e.g. DL01AB1234">
-        </div>
-        <div class="form-group">
-          <label class="form-label">Model <span class="req">*</span></label>
-          <input id="truckModel" type="text" class="form-input" placeholder="e.g. Tata 407">
-        </div>
-        <div class="form-group">
-          <label class="form-label">Owner Name <span class="req">*</span></label>
-          <input id="truckOwner" type="text" class="form-input" placeholder="Owner full name">
-        </div>
-        <div class="form-group">
-          <label class="form-label">Owner Phone</label>
-          <input id="truckPhone" type="text" class="form-input" placeholder="Phone number">
-        </div>
-        <div class="form-group">
-          <label class="form-label">Insurance Expiry <span class="req">*</span></label>
-          <input id="truckInsurance" type="date" class="form-input">
-        </div>
-        <div class="form-group">
-          <label class="form-label">Fitness Expiry <span class="req">*</span></label>
-          <input id="truckFitness" type="date" class="form-input">
-        </div>
-        <div class="form-group">
-          <label class="form-label">Status</label>
-          <select id="truckStatus" class="form-input">
-            <option value="Active">Active</option>
-            <option value="Repair">Repair</option>
-            <option value="Sold">Sold</option>
-          </select>
-        </div>
-      </div>
-    </div>
-    <div class="modal-footer">
-      <button class="btn btn-secondary" onclick="closeModal('truck-modal')">Cancel</button>
-      <button class="btn btn-primary" onclick="saveTruck()">Save Truck</button>
-    </div>
-  </div>
-</div>
-
-<!-- DRIVER MODAL -->
-<div id="driver-modal" class="modal-overlay">
-  <div class="modal-box">
-    <div class="modal-header">
-      <div class="modal-header-left">
-        <h3 id="driver-modal-title">Add New Driver</h3>
-        <p>Fill in the driver details below</p>
-      </div>
-      <button class="modal-close" onclick="closeModal('driver-modal')">✕</button>
-    </div>
-    <div class="modal-body">
-      <input type="hidden" id="driver-id">
-      <div class="form-grid-2">
-        <div class="form-group">
-          <label class="form-label">Full Name <span class="req">*</span></label>
-          <input id="driverName" type="text" class="form-input" placeholder="Driver full name">
-        </div>
-        <div class="form-group">
-          <label class="form-label">Phone <span class="req">*</span></label>
-          <input id="driverPhone" type="text" class="form-input" placeholder="Mobile number">
-        </div>
-        <div class="form-group">
-          <label class="form-label">License Number <span class="req">*</span></label>
-          <input id="driverLicense" type="text" class="form-input" placeholder="License number">
-        </div>
-        <div class="form-group">
-          <label class="form-label">License Expiry <span class="req">*</span></label>
-          <input id="driverLicenseExpiry" type="date" class="form-input">
-        </div>
-        <div class="form-group">
-          <label class="form-label">Monthly Salary <span class="req">*</span></label>
-          <input id="driverSalary" type="number" class="form-input" placeholder="Amount in ₹">
-        </div>
-        <div class="form-group">
-          <label class="form-label">Status</label>
-          <select id="driverStatus" class="form-input">
-            <option value="Active">Active</option>
-            <option value="Inactive">Inactive</option>
-          </select>
-        </div>
-      </div>
-    </div>
-    <div class="modal-footer">
-      <button class="btn btn-secondary" onclick="closeModal('driver-modal')">Cancel</button>
-      <button class="btn btn-primary" onclick="saveDriver()">Save Driver</button>
-    </div>
-  </div>
-</div>
-
-<!-- TRIP MODAL -->
-<div id="trip-modal" class="modal-overlay">
-  <div class="modal-box wide">
-    <div class="modal-header">
-      <div class="modal-header-left">
-        <h3 id="trip-modal-title">Create New Trip</h3>
-        <p>Assign truck, driver and trip details</p>
-      </div>
-      <button class="modal-close" onclick="closeModal('trip-modal')">✕</button>
-    </div>
-    <div class="modal-body">
-      <input type="hidden" id="trip-id">
-      <div class="form-grid-2">
-        <div class="form-group">
-          <label class="form-label">Truck <span class="req">*</span></label>
-          <select id="tripTruck" class="form-input">
-            <option value="">Select Truck</option>
-          </select>
-        </div>
-        <div class="form-group">
-          <label class="form-label">Driver <span class="req">*</span></label>
-          <select id="tripDriver" class="form-input">
-            <option value="">Select Driver</option>
-          </select>
-        </div>
-        <div class="form-group">
-          <label class="form-label">Customer Name <span class="req">*</span></label>
-          <input id="tripCustomer" type="text" class="form-input" placeholder="Customer / Party name">
-        </div>
-        <div class="form-group">
-          <label class="form-label">Goods Type <span class="req">*</span></label>
-          <input id="tripGoods" type="text" class="form-input" placeholder="e.g. Electronics, FMCG">
-        </div>
-        <div class="form-group">
-          <label class="form-label">Source <span class="req">*</span></label>
-          <input id="tripSource" type="text" class="form-input" placeholder="From city">
-        </div>
-        <div class="form-group">
-          <label class="form-label">Destination <span class="req">*</span></label>
-          <input id="tripDestination" type="text" class="form-input" placeholder="To city">
-        </div>
-        <div class="form-group">
-          <label class="form-label">Freight Amount <span class="req">*</span></label>
-          <input id="tripFreight" type="number" class="form-input" placeholder="Amount in ₹">
-        </div>
-        <div class="form-group">
-          <label class="form-label">Trip Date <span class="req">*</span></label>
-          <input id="tripDate" type="date" class="form-input">
-        </div>
-        <div class="form-group form-col-full">
-          <label class="form-label">Delivery Status</label>
-          <select id="tripStatus" class="form-input">
-            <option value="Pending">Pending</option>
-            <option value="In Transit">In Transit</option>
-            <option value="Delivered">Delivered</option>
-            <option value="Cancelled">Cancelled</option>
-          </select>
-        </div>
-      </div>
-    </div>
-    <div class="modal-footer">
-      <button class="btn btn-secondary" onclick="closeModal('trip-modal')">Cancel</button>
-      <button class="btn btn-primary" onclick="saveTrip()">Save Trip</button>
-    </div>
-  </div>
-</div>
-
-<!-- VIEW TRIP + EXPENSE MODAL -->
-<div id="view-trip-modal" class="modal-overlay">
-  <div class="modal-box wide">
-    <div class="modal-header">
-      <div class="modal-header-left">
-        <h3 id="view-trip-title">Trip Details</h3>
-        <p>View details and add expenses</p>
-      </div>
-      <button class="modal-close" onclick="closeModal('view-trip-modal')">✕</button>
-    </div>
-    <div class="modal-body">
-      <input type="hidden" id="expense-trip-id">
-      <div id="view-trip-details"></div>
-
-      <!-- Add Expense Section -->
-      <div style="margin-top:20px;padding-top:18px;border-top:1.5px solid #f1f5f9;">
-        <div style="font-size:14px;font-weight:600;color:#111827;margin-bottom:14px;">Add Expense</div>
+      <div class="modal-body">
+        <input type="hidden" id="truck-id">
         <div class="form-grid-2">
           <div class="form-group">
-            <label class="form-label">Category <span class="req">*</span></label>
-            <select id="expenseCategory" class="form-input">
-              <option value="">Select Category</option>
-              <option value="Diesel">Diesel</option>
-              <option value="Toll">Toll</option>
-              <option value="Driver Advance">Driver Advance</option>
-              <option value="Repair">Repair</option>
-              <option value="Loading/Unloading">Loading / Unloading</option>
-              <option value="Other">Other</option>
-            </select>
+            <label class="form-label">Truck Number <span class="req">*</span></label>
+            <input id="truckNo" type="text" class="form-input" placeholder="e.g. DL01AB1234">
           </div>
           <div class="form-group">
-            <label class="form-label">Amount <span class="req">*</span></label>
-            <input id="expenseAmount" type="number" class="form-input" placeholder="Amount in ₹">
+            <label class="form-label">Model <span class="req">*</span></label>
+            <input id="truckModel" type="text" class="form-input" placeholder="e.g. Tata 407">
           </div>
-          <div class="form-group form-col-full">
-            <label class="form-label">Description</label>
-            <input id="expenseDesc" type="text" class="form-input" placeholder="Optional note">
+          <div class="form-group">
+            <label class="form-label">Owner Name <span class="req">*</span></label>
+            <input id="truckOwner" type="text" class="form-input" placeholder="Owner full name">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Owner Phone</label>
+            <input id="truckPhone" type="text" class="form-input" placeholder="Phone number">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Insurance Expiry <span class="req">*</span></label>
+            <input id="truckInsurance" type="date" class="form-input">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Fitness Expiry <span class="req">*</span></label>
+            <input id="truckFitness" type="date" class="form-input">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Status</label>
+            <select id="truckStatus" class="form-input">
+              <option value="Active">Active</option>
+              <option value="Repair">Repair</option>
+              <option value="Sold">Sold</option>
+            </select>
           </div>
         </div>
-        <button class="btn btn-danger" style="width:100%;justify-content:center;" onclick="addExpense()">
-          Add Expense
-        </button>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" onclick="closeModal('truck-modal')">Cancel</button>
+        <button class="btn btn-primary" onclick="saveTruck()">Save Truck</button>
       </div>
     </div>
   </div>
-</div>
 
-<script src="script.js"></script>
+  <!-- DRIVER MODAL -->
+  <div id="driver-modal" class="modal-overlay">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div class="modal-header-left">
+          <h3 id="driver-modal-title">Add New Driver</h3>
+          <p>Fill in the driver details below</p>
+        </div>
+        <button class="modal-close" onclick="closeModal('driver-modal')">✕</button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="driver-id">
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label class="form-label">Full Name <span class="req">*</span></label>
+            <input id="driverName" type="text" class="form-input" placeholder="Driver full name">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Phone <span class="req">*</span></label>
+            <input id="driverPhone" type="text" class="form-input" placeholder="Mobile number">
+          </div>
+          <div class="form-group">
+            <label class="form-label">License Number <span class="req">*</span></label>
+            <input id="driverLicense" type="text" class="form-input" placeholder="License number">
+          </div>
+          <div class="form-group">
+            <label class="form-label">License Expiry <span class="req">*</span></label>
+            <input id="driverLicenseExpiry" type="date" class="form-input">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Monthly Salary <span class="req">*</span></label>
+            <input id="driverSalary" type="number" class="form-input" placeholder="Amount in ₹">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Status</label>
+            <select id="driverStatus" class="form-input">
+              <option value="Active">Active</option>
+              <option value="Inactive">Inactive</option>
+            </select>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" onclick="closeModal('driver-modal')">Cancel</button>
+        <button class="btn btn-primary" onclick="saveDriver()">Save Driver</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TRIP MODAL -->
+  <div id="trip-modal" class="modal-overlay">
+    <div class="modal-box wide">
+      <div class="modal-header">
+        <div class="modal-header-left">
+          <h3 id="trip-modal-title">Create New Trip</h3>
+          <p>Assign truck, driver and trip details</p>
+        </div>
+        <button class="modal-close" onclick="closeModal('trip-modal')">✕</button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="trip-id">
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label class="form-label">Truck <span class="req">*</span></label>
+            <select id="tripTruck" class="form-input">
+              <option value="">Select Truck</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Driver <span class="req">*</span></label>
+            <select id="tripDriver" class="form-input">
+              <option value="">Select Driver</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Customer Name <span class="req">*</span></label>
+            <input id="tripCustomer" type="text" class="form-input" placeholder="Customer / Party name">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Goods Type <span class="req">*</span></label>
+            <input id="tripGoods" type="text" class="form-input" placeholder="e.g. Electronics, FMCG">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Source <span class="req">*</span></label>
+            <input id="tripSource" type="text" class="form-input" placeholder="From city">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Destination <span class="req">*</span></label>
+            <input id="tripDestination" type="text" class="form-input" placeholder="To city">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Freight Amount <span class="req">*</span></label>
+            <input id="tripFreight" type="number" class="form-input" placeholder="Amount in ₹">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Trip Date <span class="req">*</span></label>
+            <input id="tripDate" type="date" class="form-input">
+          </div>
+          <div class="form-group form-col-full">
+            <label class="form-label">Delivery Status</label>
+            <select id="tripStatus" class="form-input">
+              <option value="Pending">Pending</option>
+              <option value="In Transit">In Transit</option>
+              <option value="Delivered">Delivered</option>
+              <option value="Cancelled">Cancelled</option>
+            </select>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" onclick="closeModal('trip-modal')">Cancel</button>
+        <button class="btn btn-primary" onclick="saveTrip()">Save Trip</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- VIEW TRIP + EXPENSE MODAL -->
+  <div id="view-trip-modal" class="modal-overlay">
+    <div class="modal-box wide">
+      <div class="modal-header">
+        <div class="modal-header-left">
+          <h3 id="view-trip-title">Trip Details</h3>
+          <p>View details and add expenses</p>
+        </div>
+        <button class="modal-close" onclick="closeModal('view-trip-modal')">✕</button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="expense-trip-id">
+        <div id="view-trip-details"></div>
+
+        <!-- Add Expense Section -->
+        <div style="margin-top:20px;padding-top:18px;border-top:1.5px solid #f1f5f9;">
+          <div style="font-size:14px;font-weight:600;color:#111827;margin-bottom:14px;">Add Expense</div>
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label class="form-label">Category <span class="req">*</span></label>
+              <select id="expenseCategory" class="form-input">
+                <option value="">Select Category</option>
+                <option value="Diesel">Diesel</option>
+                <option value="Toll">Toll</option>
+                <option value="Driver Advance">Driver Advance</option>
+                <option value="Repair">Repair</option>
+                <option value="Loading/Unloading">Loading / Unloading</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Amount <span class="req">*</span></label>
+              <input id="expenseAmount" type="number" class="form-input" placeholder="Amount in ₹">
+            </div>
+            <div class="form-group form-col-full">
+              <label class="form-label">Description</label>
+              <input id="expenseDesc" type="text" class="form-input" placeholder="Optional note">
+            </div>
+          </div>
+          <button class="btn btn-danger" style="width:100%;justify-content:center;" onclick="addExpense()">
+            Add Expense
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="script.js"></script>
 </body>
+
 </html>
