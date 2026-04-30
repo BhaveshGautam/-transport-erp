@@ -1,17 +1,14 @@
 const express = require('express');
 const router = express.Router();
 const { getTrips, getTrip, createTrip, updateTrip, deleteTrip } = require('../controllers/tripController');
-const { protect } = require('../middleware/auth');
+const { protect, adminOnly, managerOrAdmin } = require('../middleware/auth');
 
 router.use(protect);
 
-router.route('/')
-  .get(getTrips)
-  .post(createTrip);
-
-router.route('/:id')
-  .get(getTrip)
-  .put(updateTrip)
-  .delete(deleteTrip);
+router.get('/', getTrips);
+router.get('/:id', getTrip);
+router.post('/', managerOrAdmin, createTrip);
+router.put('/:id', managerOrAdmin, updateTrip);
+router.delete('/:id', adminOnly, deleteTrip);
 
 module.exports = router;

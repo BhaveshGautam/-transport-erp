@@ -1,12 +1,16 @@
 <!DOCTYPE html>
- <html lang="en">
- <head>
+<html lang="en">
+
+<head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Register-Transport ERP</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
-    body { font-family: 'Inter', sans-serif; }
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+
     .input-field {
       width: 100%;
       padding: 11px 14px;
@@ -18,19 +22,29 @@
       outline: none;
       transition: border-color 0.2s;
     }
-    .input-field:focus { border-color: #3b82f6; }
-    .input-field::placeholder { color: #475569; }
+
+    .input-field:focus {
+      border-color: #3b82f6;
+    }
+
+    .input-field::placeholder {
+      color: #475569;
+    }
   </style>
 </head>
+
 <body style="background:#080f1a;min-height:100vh;display:flex;align-items:center;justify-content:center;">
 
-  <div style="position:fixed;inset:0;background-image:linear-gradient(rgba(59,130,246,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(59,130,246,0.03) 1px,transparent 1px);background-size:50px 50px;pointer-events:none;"></div>
+  <div
+    style="position:fixed;inset:0;background-image:linear-gradient(rgba(59,130,246,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(59,130,246,0.03) 1px,transparent 1px);background-size:50px 50px;pointer-events:none;">
+  </div>
 
   <div style="width:420px;position:relative;z-index:10;">
 
     <!-- Logo -->
     <div style="text-align:center;margin-bottom:32px;">
-      <div style="display:inline-flex;align-items:center;justify-content:center;width:52px;height:52px;background:linear-gradient(135deg,#1d4ed8,#3b82f6);border-radius:14px;margin-bottom:16px;box-shadow:0 0 30px rgba(59,130,246,0.3);">
+      <div
+        style="display:inline-flex;align-items:center;justify-content:center;width:52px;height:52px;background:linear-gradient(135deg,#1d4ed8,#3b82f6);border-radius:14px;margin-bottom:16px;box-shadow:0 0 30px rgba(59,130,246,0.3);">
         <span style="font-size:22px;">🚛</span>
       </div>
       <h1 style="color:#f1f5f9;font-size:22px;font-weight:700;margin-bottom:6px;">Create Account</h1>
@@ -38,50 +52,69 @@
     </div>
 
     <!-- Card -->
-    <div style="background:#0d1829;border:1px solid #1e293b;border-radius:16px;padding:32px;box-shadow:0 25px 50px rgba(0,0,0,0.5);">
+    <div
+      style="background:#0d1829;border:1px solid #1e293b;border-radius:16px;padding:32px;box-shadow:0 25px 50px rgba(0,0,0,0.5);">
 
       <p style="color:#94a3b8;font-size:13px;margin-bottom:24px;font-weight:500;">Register your account</p>
 
       <!-- Error/Success -->
-      <div id="error-msg" style="display:none;background:rgba(239,68,68,0.08);border:1px solid rgba(239,68,68,0.2);color:#f87171;padding:10px 14px;border-radius:8px;font-size:13px;margin-bottom:16px;"></div>
-      <div id="success-msg" style="display:none;background:rgba(34,197,94,0.08);border:1px solid rgba(34,197,94,0.2);color:#4ade80;padding:10px 14px;border-radius:8px;font-size:13px;margin-bottom:16px;"></div>
+      <div id="error-msg"
+        style="display:none;background:rgba(239,68,68,0.08);border:1px solid rgba(239,68,68,0.2);color:#f87171;padding:10px 14px;border-radius:8px;font-size:13px;margin-bottom:16px;">
+      </div>
+      <div id="success-msg"
+        style="display:none;background:rgba(34,197,94,0.08);border:1px solid rgba(34,197,94,0.2);color:#4ade80;padding:10px 14px;border-radius:8px;font-size:13px;margin-bottom:16px;">
+      </div>
 
       <!-- Name -->
       <div style="margin-bottom:16px;">
-        <label style="display:block;color:#64748b;font-size:12px;font-weight:600;letter-spacing:0.5px;text-transform:uppercase;margin-bottom:8px;">Full Name</label>
+        <label
+          style="display:block;color:#64748b;font-size:12px;font-weight:600;letter-spacing:0.5px;text-transform:uppercase;margin-bottom:8px;">Full
+          Name</label>
         <input type="text" id="name" class="input-field" placeholder="Apna naam likho">
       </div>
 
       <!-- Email -->
       <div style="margin-bottom:16px;">
-        <label style="display:block;color:#64748b;font-size:12px;font-weight:600;letter-spacing:0.5px;text-transform:uppercase;margin-bottom:8px;">Email Address</label>
+        <label
+          style="display:block;color:#64748b;font-size:12px;font-weight:600;letter-spacing:0.5px;text-transform:uppercase;margin-bottom:8px;">Email
+          Address</label>
         <input type="email" id="email" class="input-field" placeholder="email@example.com">
       </div>
 
       <!-- Password -->
       <div style="margin-bottom:24px;">
-        <label style="display:block;color:#64748b;font-size:12px;font-weight:600;letter-spacing:0.5px;text-transform:uppercase;margin-bottom:8px;">Password</label>
+        <label
+          style="display:block;color:#64748b;font-size:12px;font-weight:600;letter-spacing:0.5px;text-transform:uppercase;margin-bottom:8px;">Password</label>
         <input type="password" id="password" class="input-field" placeholder="Min 6 characters">
       </div>
-
+      <!-- Password field ke baad add karo -->
+      <div style="margin-bottom:24px;">
+        <label
+          style="display:block;color:#64748b;font-size:12px;font-weight:600;letter-spacing:0.5px;text-transform:uppercase;margin-bottom:8px;">Role</label>
+        <select id="role" class="input-field" style="cursor:pointer;">
+          <option value="viewer">Viewer — Read only</option>
+          <option value="manager">Manager — Add & Edit</option>
+          <option value="admin">Admin — Full Access</option>
+        </select>
+      </div>
       <!-- Button -->
       <button onclick="handleRegister()" id="register-btn"
         style="width:100%;padding:12px;background:linear-gradient(135deg,#1d4ed8,#3b82f6);color:white;border:none;border-radius:8px;font-size:14px;font-weight:600;cursor:pointer;box-shadow:0 4px 20px rgba(59,130,246,0.3);"
-        onmouseover="this.style.opacity='0.9'"
-        onmouseout="this.style.opacity='1'">
+        onmouseover="this.style.opacity='0.9'" onmouseout="this.style.opacity='1'">
         Create Account →
       </button>
 
       <!-- Login link -->
       <div style="text-align:center;margin-top:20px;">
         <p style="color:#475569;font-size:13px;">
-          Already have account? 
+          Already have account?
           <a href="/login.html" style="color:#3b82f6;font-weight:600;">Sign In</a>
         </p>
       </div>
 
       <!-- Divider -->
-      <div style="border-top:1px solid #1e293b;margin-top:20px;padding-top:16px;display:flex;align-items:center;gap:10px;">
+      <div
+        style="border-top:1px solid #1e293b;margin-top:20px;padding-top:16px;display:flex;align-items:center;gap:10px;">
         <div style="width:8px;height:8px;background:#22c55e;border-radius:50%;box-shadow:0 0 8px #22c55e;"></div>
         <span style="color:#475569;font-size:12px;"></span>
       </div>
@@ -99,14 +132,14 @@
     }
 
     async function handleRegister() {
-      const name     = document.getElementById('name').value.trim();
-      const email    = document.getElementById('email').value.trim();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
       const password = document.getElementById('password').value;
-      const errorEl  = document.getElementById('error-msg');
+      const errorEl = document.getElementById('error-msg');
       const successEl = document.getElementById('success-msg');
-      const btn      = document.getElementById('register-btn');
+      const btn = document.getElementById('register-btn');
 
-      errorEl.style.display   = 'none';
+      errorEl.style.display = 'none';
       successEl.style.display = 'none';
 
       // Validation
@@ -129,7 +162,7 @@
         const res = await fetch(`${API_URL}/auth/register`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({name, email, password })
+          body: JSON.stringify({ name, email, password, role: document.getElementById('role').value })
         });
 
         const data = await res.json();
@@ -164,4 +197,5 @@
   </script>
 
 </body>
+
 </html>
